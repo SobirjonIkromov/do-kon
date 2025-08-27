@@ -24,16 +24,11 @@
                             <span><strong>Fayl nomi:</strong> {{ basename($message->file_path) }}</span>
 
                             {{-- Faylni ko‘rish tugmasi --}}
-                            <a href="{{ secure_asset($message->file_path) }}" target="_blank" class="stylish-btn d-inline-block"
-                                style="outline: none; box-shadow: none; border: none;">
-                                <i class="bi bi-eye me-1"></i>
+                            <a href="{{ secure_asset($message->file_path) }}" target="_blank"
+                                class="stylish-btn d-inline-block" style="outline: none; box-shadow: none; border: none;">
+                                <i class="bi bi-download me-1"></i>
                             </a>
-                            {{-- Faylni yuklab olish tugmasi --}}
-                            <a href="{{ route('admin.download', ['filename' => basename($message->file_path)], true) }}"
-                                class="btn btn-success ms-2"
-                                download>
-                                <i class="bi bi-download"></i>
-                             </a>
+
                         </div>
                     @endif
 
@@ -53,7 +48,7 @@
                                 onchange="previewFile()">
                         </div>
 
-                        <!-- Faylni preview qilish va ko'z tugmasi -->
+                        <!-- Faylni preview qilish va koz tugmasi -->
                         <div id="file-preview" class="mt-3" style="display: none;"></div>
 
                         <!-- Yuborish tugmasi -->
@@ -64,7 +59,7 @@
 
 
                     @if ($message->is_read)
-                        <span class="mt-2 badge bg-success">O'qilgan</span>
+                        <span class="mt-2 badge bg-success">Oqilgan</span>
                     @else
                         <span class="mt-2 badge bg-warning">Yangi</span>
                     @endif
@@ -100,7 +95,7 @@
             /* Yuborish tugmasi uchun maxsus stil */
             .btn-custom {
                 position: absolute;
-                /* Formaning o'ng pastki burchagiga joylashadi */
+                /* Formaning ong pastki burchagiga joylashadi */
                 bottom: 10px;
                 /* Pastdan 20px masofa */
                 right: 20px;
@@ -130,7 +125,6 @@
             }
         </style>
         <script>
-
             function previewFile() {
                 const previewContainer = document.getElementById('file-preview');
                 const fileInput = document.getElementById('file');
@@ -180,23 +174,6 @@
                     previewContainer.style.display = 'none';
                 }
             }
-
-
-            // Faylni ochish uchun yordamchi funksiya
-            {{--  function openFile(file, fileType, fileSrc) {
-                if (fileType === 'image') {
-                    const imageWindow = window.open('', '_blank');
-                    imageWindow.document.write(`<img src="${fileSrc}" style="width: 100%; height: auto;"/>`);
-                } else if (fileType === 'video') {
-                    const videoWindow = window.open('', '_blank');
-                    videoWindow.document.write(`<video src="${fileSrc}" controls style="width: 100%; height: auto;"></video>`);
-                } else if (file.type === 'application/pdf') {
-                    const pdfWindow = window.open('', '_blank');
-                    pdfWindow.document.write(`<iframe src="${fileSrc}" width="100%" height="100%"></iframe>`);
-                } else {
-                    alert('Fayl turi ko\'rish uchun qo\'llab-quvvatlanmaydi!');
-                }
-            }  --}}
         </script>
         <div class="mt-3">
             {{ $messages->onEachSide(1)->links('pagination::bootstrap-5') }}
@@ -205,7 +182,7 @@
 @endsection
 
 
-{{--  @push('styles')  --}}
+
 <style>
     #file-preview {
         min-height: none;
@@ -237,7 +214,7 @@
 
     }
 </style>
-{{--  @endpush  --}}
+
 
 
 @push('scripts')
